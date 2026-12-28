@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+   <meta name="google" content="notranslate" />
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Session Chair &#x2014; iCDID2027 | INTERNATIONAL CONFERENCE ON DEVELOPMENT AND INTEGRATION IN THE DIGITAL ERA</title>
+
+   <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      rel="stylesheet" />
+   <script src="https://scitechhub.uef.edu.vn/lib/tailwindcss/tailwindcss-3.4.17.js"></script>
+   <script>
+      // Giữ nguyên config của site hiện tại — không đổi gì.
+      tailwind.config = {
+         darkMode: "class",
+         theme: {
+            extend: {
+               colors: {
+                  "primary": "#0018a0",
+                  "surface": "#f8f9fa",
+                  "on-surface": "#191c1d",
+                  "on-surface-variant": "#444656",
+                  "outline-variant": "#c5c5d9",
+               },
+               fontFamily: {
+                  sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                  headline: ['"Be Vietnam Pro"', 'sans-serif'],
+               }
+            },
+         },
+      }
+   </script>
+
+   <style>
+      main img,
+      figure img,
+      .prose img,
+      [class*="content"] img {
+         max-width: 100% !important;
+         height: auto !important;
+      }
+
+      .break-words {
+         overflow-wrap: break-word;
+         word-break: break-word;
+      }
+
+      /* iOS Safari không zoom khi focus input */
+      @media (max-width: 767px) {
+         input:not([type="checkbox"]):not([type="radio"]),
+         select,
+         textarea { font-size: 16px; }
+      }
+
+      /* ════════════════════════════════════════════════════════════════
+         LƯỚI NGƯỜI TRONG MỘT TOPIC
+         Số Chair thay đổi theo từng topic nên không dùng grid cố định
+         Chair|Secretary được. Lưới này tự dàn: 1 cột ở mobile, 2 cột từ
+         640px. Thứ tự đặt trong HTML là Chair 1..N rồi Secretary cuối.
+
+         - 1 Chair + 1 Thư ký -> ra đúng bố cục hai cột như bản vẽ tay
+         - 2 Chair + 1 Thư ký -> hàng 1 hai Chair, hàng 2 Thư ký
+         - 3 Chair + 1 Thư ký -> lưới 2x2 kín, không có ô trống
+         ════════════════════════════════════════════════════════════════ */
+      .people-grid {
+         display: grid;
+         gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+         .people-grid {
+            grid-template-columns: 1fr 1fr;
+            column-gap: 0;
+         }
+         /* Cột trái: kẻ dọc ngăn cách, giống đường kẻ giữa trong bản vẽ */
+         .people-grid > :nth-child(odd) {
+            padding-right: 1.25rem;
+            border-right: 1px solid rgb(197 197 217 / 0.25);
+         }
+         .people-grid > :nth-child(even) {
+            padding-left: 1.25rem;
+         }
+         /* Số người lẻ: phần tử cuối đứng một mình, bỏ kẻ dọc thừa */
+         .people-grid > :last-child:nth-child(odd) {
+            border-right: 0;
+         }
+         /* Từ hàng thứ hai trở đi: kẻ ngang mảnh ngăn hàng */
+         .people-grid > :nth-child(n + 3) {
+            padding-top: 1rem;
+            border-top: 1px solid rgb(197 197 217 / 0.25);
+         }
+      }
+
+      /* Mobile: xếp dọc, kẻ ngang giữa từng người */
+      @media (max-width: 639px) {
+         .people-grid > * + * {
+            padding-top: 1rem;
+            border-top: 1px solid rgb(197 197 217 / 0.25);
+         }
+      }
+
+      /* ---- Hiệu ứng popup tiểu sử ---- */
+      @keyframes bio-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes bio-panel-in {
+         from { opacity: 0; transform: translateY(16px) scale(0.97); }
+         to   { opacity: 1; transform: translateY(0)    scale(1);    }
+      }
+      [data-bio-backdrop] { animation: bio-backdrop-in .2s ease forwards; }
+      [data-bio-panel]    { animation: bio-panel-in .28s cubic-bezier(.16,1,.3,1) forwards; }
+
+      @media (prefers-reduced-motion: reduce) {
+         [data-bio-backdrop], [data-bio-panel] { animation: none; }
+      }
+
+      /* Nội dung tiểu sử đến từ CMS (rich text) — áp style cho thẻ con */
+      [data-bio-body] p { margin-bottom: .75rem; }
+      [data-bio-body] p:last-child { margin-bottom: 0; }
+      [data-bio-body] a { color: #0018a0; text-decoration: underline; }
+      [data-bio-body] ul { list-style: disc; padding-left: 1.25rem; margin-bottom: .75rem; }
+      [data-bio-body] ol { list-style: decimal; padding-left: 1.25rem; margin-bottom: .75rem; }
+
+      /* Cắt chức danh còn 2 dòng, tránh một người làm cao cả hàng */
+      .clamp-2 {
+         display: -webkit-box;
+         -webkit-line-clamp: 2;
+         -webkit-box-orient: vertical;
+         overflow: hidden;
+      }
+   </style>
+</head>
+
+<body class="bg-surface text-on-surface font-sans antialiased">
+
+   <!-- ════════════════════════════════════════════════════════════════════
+        PHẦN A — HEADER RÚT GỌN. Chỉ để xem thử cho giống thật.
+        Trên site thật phần này do layout dùng chung render, KHÔNG copy.
+        ════════════════════════════════════════════════════════════════════ -->
+   <header class="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-outline-variant/20 shadow-sm">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-16">
+         <nav class="flex items-center justify-between h-16">
+            <a href="#" class="flex items-center gap-3">
+               <span class="text-lg font-black tracking-tight text-primary">iCDID<span class="text-red-600">2027</span></span>
+            </a>
+            <ul class="hidden lg:flex h-16 items-center gap-6">
+               <li class="flex h-16 items-center"><a href="#" class="inline-flex h-11 items-center text-sm font-semibold text-on-surface hover:text-primary transition-colors">Home</a></li>
+               <li class="flex h-16 items-center"><a href="#" class="inline-flex h-11 items-center text-sm font-semibold text-primary">Session Chair</a></li>
+               <li class="flex h-16 items-center"><a href="#" class="inline-flex h-11 items-center text-sm font-semibold text-on-surface hover:text-primary transition-colors">Program</a></li>
+               <li class="flex h-16 items-center">
+                  <a href="#" class="inline-flex h-11 items-center justify-center text-sm font-semibold leading-none text-white bg-green-600 px-5 rounded-lg hover:bg-green-700 transition-colors">Submission</a>
+               </li>
+            </ul>
+            <a href="#" class="hidden h-11 items-center justify-center px-5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-blue-900 transition-all shadow-md shadow-primary/20 lg:inline-flex">Sign in</a>
+         </nav>
+      </div>
+   </header>
+
+   <main role="main" class="py-6 md:py-8">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-16">
+         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- ╔══════════════════════════════════════════════════════════╗
+                 ║  PHẦN B — KHỐI NỘI DUNG CHÍNH. COPY TỪ ĐÂY...            ║
+                 ╚══════════════════════════════════════════════════════════╝ -->
+            <div class="lg:col-span-2 space-y-5">
+
+               <!-- Tiêu đề trang -->
+               <div>
+                  <h1 class="text-xl md:text-2xl font-bold text-on-surface mb-2.5">SESSION CHAIRS</h1>
+                  <div class="h-1 w-24 bg-primary rounded-full"></div>
+               </div>
+
+               <!-- Danh sách Topic. Trên CMS: lặp <article> này cho từng topic,
+                    bên trong lặp tiếp các Chair rồi đặt Secretary ở cuối. -->
+               <div class="space-y-4">
+
+                  <!-- ═════════════ TOPIC 1 — 1 Chair + 1 Thư ký ═════════════ -->
+                  <article class="rounded-2xl border border-outline-variant/20 bg-white p-4 md:p-5 shadow-sm">
+
+                     <h2 class="mb-4 border-l-4 border-primary pl-3 text-sm md:text-base font-bold uppercase leading-snug tracking-tight text-on-surface">
+                        Topic 1 &mdash; Digital Transformation and Economic Integration
+                     </h2>
+
+                     <div class="people-grid">
+
+                        <!-- ── CHAIR 1 ───────────────────────────────────── -->
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23e8eaf2'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23b9bed4'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23b9bed4'/%3E%3C/svg%3E"
+                                alt="Assoc. Prof. Dr. Nguyen Van A"
+                                class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">
+                                 Assoc. Prof. Dr. Nguyen Van A
+                              </h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Dean, Faculty of Finance and Banking &middot;
+                                 <span class="text-primary">Ho Chi Minh City University of Economics and Finance</span>
+                              </p>
+                              <!-- Nút Chair: nền đặc -->
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Chair &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden>
+                                 <p><strong>Assoc. Prof. Dr. Nguyen Van A (PhD, MBA)</strong></p>
+                                 <p>Thay bằng tiểu sử thật. Khối này nhận rich text từ CMS nên dùng được
+                                    <em>in nghiêng</em>, <strong>in đậm</strong>, danh sách và liên kết.</p>
+                              </div>
+                           </div>
+                        </div>
+
+                        <!-- ── SECRETARY (luôn đặt cuối cùng) ────────────── -->
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23eef0f6'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23c6cada'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23c6cada'/%3E%3C/svg%3E"
+                                alt="Dr. Tran Thi B"
+                                class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">
+                                 Dr. Tran Thi B
+                              </h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Lecturer, Faculty of Finance and Banking &middot;
+                                 <span class="text-primary">Ho Chi Minh City University of Economics and Finance</span>
+                              </p>
+                              <!-- Nút Secretary: nền nhạt, vẫn bấm mở Bio được -->
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary transition-colors hover:bg-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Secretary &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden>
+                                 <p><strong>Dr. Tran Thi B</strong></p>
+                                 <p>Tiểu sử của thư ký topic 1.</p>
+                              </div>
+                           </div>
+                        </div>
+
+                     </div>
+                  </article>
+
+                  <!-- ═════════════ TOPIC 2 — 2 Chair + 1 Thư ký ═════════════ -->
+                  <article class="rounded-2xl border border-outline-variant/20 bg-white p-4 md:p-5 shadow-sm">
+
+                     <h2 class="mb-4 border-l-4 border-primary pl-3 text-sm md:text-base font-bold uppercase leading-snug tracking-tight text-on-surface">
+                        Topic 2 &mdash; Law, Governance and Sustainable Development
+                     </h2>
+
+                     <div class="people-grid">
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23e8eaf2'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23b9bed4'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23b9bed4'/%3E%3C/svg%3E"
+                                alt="Prof. Dr. Le Van C" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">Prof. Dr. Le Van C</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Head of School of Law &middot; <span class="text-primary">Partner University</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Chair &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>Prof. Dr. Le Van C</strong></p><p>Tiểu sử Chair thứ nhất.</p></div>
+                           </div>
+                        </div>
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23e8eaf2'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23b9bed4'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23b9bed4'/%3E%3C/svg%3E"
+                                alt="Prof. Dr. Dang Thi G" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">Prof. Dr. Dang Thi G</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Professor of Commercial Law &middot; <span class="text-primary">Griffith Law School</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Chair &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>Prof. Dr. Dang Thi G</strong></p><p>Tiểu sử Chair thứ hai.</p></div>
+                           </div>
+                        </div>
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23eef0f6'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23c6cada'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23c6cada'/%3E%3C/svg%3E"
+                                alt="MSc. Pham Thi D" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">MSc. Pham Thi D</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Lecturer, School of Law &middot; <span class="text-primary">Partner University</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary transition-colors hover:bg-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Secretary &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>MSc. Pham Thi D</strong></p><p>Tiểu sử thư ký topic 2.</p></div>
+                           </div>
+                        </div>
+
+                     </div>
+                  </article>
+
+                  <!-- ═════════════ TOPIC 3 — 3 Chair + 1 Thư ký ═════════════ -->
+                  <article class="rounded-2xl border border-outline-variant/20 bg-white p-4 md:p-5 shadow-sm">
+
+                     <h2 class="mb-4 border-l-4 border-primary pl-3 text-sm md:text-base font-bold uppercase leading-snug tracking-tight text-on-surface">
+                        Topic 3 &mdash; Technology, Data Science and Innovation
+                     </h2>
+
+                     <div class="people-grid">
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23e8eaf2'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23b9bed4'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23b9bed4'/%3E%3C/svg%3E"
+                                alt="Dr. Hoang Van E" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">Dr. Hoang Van E</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Head, Faculty of Information Technology &middot; <span class="text-primary">Ho Chi Minh City University of Economics and Finance</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Chair &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>Dr. Hoang Van E</strong></p><p>Tiểu sử Chair thứ nhất.</p></div>
+                           </div>
+                        </div>
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23e8eaf2'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23b9bed4'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23b9bed4'/%3E%3C/svg%3E"
+                                alt="Assoc. Prof. Dr. Bui Van H" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">Assoc. Prof. Dr. Bui Van H</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Director, Data Science Center &middot; <span class="text-primary">Partner University</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Chair &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>Assoc. Prof. Dr. Bui Van H</strong></p><p>Tiểu sử Chair thứ hai.</p></div>
+                           </div>
+                        </div>
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23e8eaf2'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23b9bed4'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23b9bed4'/%3E%3C/svg%3E"
+                                alt="Dr. Ngo Thi K" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">Dr. Ngo Thi K</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Senior Lecturer, Software Engineering &middot; <span class="text-primary">Ho Chi Minh City University of Economics and Finance</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1 text-xs font-bold text-white transition-colors hover:bg-blue-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Chair &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>Dr. Ngo Thi K</strong></p><p>Tiểu sử Chair thứ ba.</p></div>
+                           </div>
+                        </div>
+
+                        <div data-person class="flex items-start gap-4">
+                           <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23eef0f6'/%3E%3Ccircle cx='80' cy='62' r='27' fill='%23c6cada'/%3E%3Cpath d='M20 160c0-33 27-52 60-52s60 19 60 52z' fill='%23c6cada'/%3E%3C/svg%3E"
+                                alt="MSc. Vo Thi F" class="h-20 w-20 md:h-24 md:w-24 shrink-0 aspect-square rounded-full object-cover shadow-sm" />
+                           <div class="min-w-0 flex-1">
+                              <h3 class="text-sm font-bold uppercase leading-tight tracking-tight text-on-surface">MSc. Vo Thi F</h3>
+                              <p class="clamp-2 mt-1 text-xs font-medium leading-snug text-on-surface-variant">
+                                 Lecturer, Faculty of Information Technology &middot; <span class="text-primary">Ho Chi Minh City University of Economics and Finance</span>
+                              </p>
+                              <button type="button" data-bio-open aria-haspopup="dialog" aria-expanded="false"
+                                      class="group mt-2 inline-flex items-center gap-1 rounded-md bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary transition-colors hover:bg-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">
+                                 Secretary &mdash; Bio
+                                 <span class="material-symbols-outlined text-sm leading-none transition-transform group-hover:translate-x-0.5">chevron_right</span>
+                              </button>
+                              <div data-bio-content hidden><p><strong>MSc. Vo Thi F</strong></p><p>Tiểu sử thư ký topic 3.</p></div>
+                           </div>
+                        </div>
+
+                     </div>
+                  </article>
+
+               </div>
+            </div>
+
+            <!-- ╔══════════════════════════════════════════════════════════╗
+                 ║  ...ĐẾN ĐÂY LÀ HẾT KHỐI CẦN COPY.                        ║
+                 ║  (popup + script ở cuối file cũng phải copy theo)        ║
+                 ╚══════════════════════════════════════════════════════════╝ -->
+
+            <!-- PHẦN C — SIDEBAR. Site thật đã có partial này, chỉ để xem thử. -->
+            <div class="lg:col-span-1">
+               <div class="space-y-4 sticky top-20">
+                  <div class="p-5 bg-white rounded-2xl border border-outline-variant/20 shadow-sm">
+                     <div class="flex items-center justify-center md:justify-start mb-3">
+                        <h4 class="text-base md:text-lg font-bold bg-primary text-white px-3 py-2 rounded-lg inline-block">IMPORTANT DATES</h4>
+                     </div>
+                     <p class="text-sm text-on-surface-variant">Sidebar dùng chung của site (Important Dates, Deadline, SDG, Follow Us).</p>
+                  </div>
+               </div>
+            </div>
+
+         </div>
+      </div>
+   </main>
+
+   <footer class="bg-white border-t border-outline-variant/10">
+      <p class="px-4 py-5 sm:px-6 lg:px-10 xl:px-16 text-xs text-on-surface-variant text-center md:text-left">
+         @2026 Ho Chi Minh City University of Economics and Finance - UEF
+      </p>
+   </footer>
+
+
+   <!-- ════════════════════════════════════════════════════════════════════
+        POPUP TIỂU SỬ — một hộp thoại dùng chung cho mọi Chair và Thư ký.
+        ════════════════════════════════════════════════════════════════════ -->
+   <div id="bioModal"
+        class="hidden fixed inset-0 z-[200] overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="bioModalName">
+
+      <div data-bio-backdrop class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm"></div>
+
+      <div class="relative flex min-h-full items-start justify-center p-4 sm:items-center">
+         <div data-bio-panel
+              class="relative flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/20">
+
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-3.5">
+               <div class="flex min-w-0 items-center gap-3">
+                  <img data-bio-avatar src="" alt="" class="h-11 w-11 shrink-0 rounded-full object-cover" />
+                  <div class="min-w-0">
+                     <div class="flex items-center gap-2">
+                        <h2 id="bioModalName" data-bio-name class="truncate text-sm font-bold leading-tight text-on-surface"></h2>
+                        <!-- Nhãn vai trò, JS điền từ nút đã bấm -->
+                        <span data-bio-badge class="shrink-0 rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary"></span>
+                     </div>
+                     <p data-bio-role class="mt-0.5 truncate text-[11px] font-semibold text-on-surface-variant"></p>
+                  </div>
+               </div>
+               <button type="button"
+                       data-bio-close
+                       aria-label="Close biography"
+                       class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-lg">close</span>
+               </button>
+            </div>
+
+            <div data-bio-body
+                 class="max-h-[60vh] overflow-y-auto px-5 py-4 text-sm leading-relaxed text-on-surface-variant text-justify break-words"></div>
+
+            <div class="flex justify-end border-t border-slate-100 bg-slate-50 px-5 py-2.5">
+               <button type="button"
+                       data-bio-close
+                       class="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  Close
+               </button>
+            </div>
+
+         </div>
+      </div>
+   </div>
+
+
+   <script>
+   /* ══════════════════════════════════════════════════════════════════════
+      POPUP TIỂU SỬ SESSION CHAIR — vanilla JS, không phụ thuộc thư viện.
+      Dùng chung cho cả Chair lẫn Thư ký: mọi nút [data-bio-open] đều chạy.
+      ══════════════════════════════════════════════════════════════════════ */
+   (function () {
+      'use strict';
+
+      var modal = document.getElementById('bioModal');
+      if (!modal) return;
+
+      var elName     = modal.querySelector('[data-bio-name]');
+      var elBadge    = modal.querySelector('[data-bio-badge]');
+      var elRole     = modal.querySelector('[data-bio-role]');
+      var elAvatar   = modal.querySelector('[data-bio-avatar]');
+      var elBody     = modal.querySelector('[data-bio-body]');
+      var panel      = modal.querySelector('[data-bio-panel]');
+      var lastOpener = null;   // nhớ nút đã bấm để trả focus về đúng chỗ khi đóng
+      var savedPad   = '';
+
+      /* <br> không sinh khoảng trắng trong textContent -> thay bằng " · " cho khỏi dính chữ */
+      function flattenBr(el) {
+         var tmp = el.cloneNode(true);
+         Array.prototype.forEach.call(tmp.querySelectorAll('br'), function (br) {
+            br.replaceWith(' \u00b7 ');
+         });
+         return tmp.textContent.replace(/\s+/g, ' ').trim();
+      }
+
+      /* Lấy vai trò từ chính chữ trên nút: "Chair — Bio" -> "Chair" */
+      function roleOf(btn) {
+         var txt = btn.textContent.replace(/\s+/g, ' ').trim();
+         return txt.split(/[\u2014\u2013-]/)[0].trim() || 'Speaker';
+      }
+
+      /* Danh sách phần tử focus được, dùng cho focus trap */
+      function focusables() {
+         return Array.prototype.filter.call(
+            modal.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+            function (el) { return el.offsetParent !== null; }
+         );
+      }
+
+      function openModal(btn) {
+         var card = btn.closest('[data-person]');
+         if (!card) return;
+
+         var nameEl = card.querySelector('h3');
+         var roleEl = card.querySelector('h3 + p');
+         var imgEl  = card.querySelector('img');
+         var bioEl  = card.querySelector('[data-bio-content]');
+
+         elName.textContent   = nameEl ? nameEl.textContent.trim() : '';
+         elBadge.textContent  = roleOf(btn);
+         elRole.textContent   = roleEl ? flattenBr(roleEl) : '';
+         elAvatar.src         = imgEl ? imgEl.src : '';
+         elAvatar.alt         = nameEl ? nameEl.textContent.trim() : '';
+         elBody.innerHTML     = bioEl ? bioEl.innerHTML : '<p>Chưa có tiểu sử.</p>';
+         elBody.scrollTop     = 0;
+
+         lastOpener = btn;
+
+         // Khoá cuộn nền, bù đúng bề rộng thanh cuộn để trang không giật ngang
+         var sbw = window.innerWidth - document.documentElement.clientWidth;
+         savedPad = document.body.style.paddingRight;
+         if (sbw > 0) document.body.style.paddingRight = sbw + 'px';
+         document.body.style.overflow = 'hidden';
+
+         modal.classList.remove('hidden');
+         btn.setAttribute('aria-expanded', 'true');
+
+         var first = modal.querySelector('[data-bio-close]');
+         if (first) first.focus();
+      }
+
+      function closeModal() {
+         modal.classList.add('hidden');
+         document.body.style.overflow = '';
+         document.body.style.paddingRight = savedPad;
+
+         if (lastOpener) {
+            lastOpener.setAttribute('aria-expanded', 'false');
+            lastOpener.focus();          // trả focus về nút đã bấm
+            lastOpener = null;
+         }
+      }
+
+      function isOpen() { return !modal.classList.contains('hidden'); }
+
+      /* Uỷ quyền sự kiện ở document: thêm Topic/Chair mới bằng AJAX vẫn chạy */
+      document.addEventListener('click', function (e) {
+         var opener = e.target.closest('[data-bio-open]');
+         if (opener) { e.preventDefault(); openModal(opener); return; }
+
+         if (!isOpen()) return;
+         if (e.target.closest('[data-bio-close]')) { closeModal(); return; }
+         if (panel && !panel.contains(e.target)) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+         if (!isOpen()) return;
+
+         if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+
+         if (e.key === 'Tab') {
+            var list = focusables();
+            if (!list.length) return;
+            var first = list[0], last = list[list.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+         }
+      });
+   })();
+   </script>
+
+</body>
+</html>
